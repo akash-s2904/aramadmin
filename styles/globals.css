@@ -1,0 +1,326 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy-950: #0a0f1d;
+  --color-navy-900: #10182b;
+  --color-navy-800: #1a2744;
+  --color-navy-700: #26385d;
+  --color-navy-600: #354a76;
+  --color-navy-500: #475f90;
+  
+  --color-cream-50: #fbf9f6;
+  --color-cream-100: #f4efe6;
+  --color-cream-200: #ebe0cf;
+  --color-cream-300: #decbae;
+}
+
+/* ============================================================
+   QuadA Services — Global Design System
+   Brand: Deep Navy + Warm Cream — Formal, Reliable, Premium
+   ============================================================ */
+
+@layer base {
+  :root {
+    --color-white: #ffffff;
+    --color-black: #000000;
+
+    /* Semantic tokens */
+    --background: var(--color-cream-50);
+    --foreground: var(--color-navy-900);
+    --muted: var(--color-cream-100);
+    --muted-foreground: var(--color-navy-500);
+    --border: var(--color-cream-200);
+    --accent: var(--color-navy-900);
+    --accent-foreground: var(--color-white);
+
+    /* Typography scale */
+    --font-display: var(--font-cormorant), Georgia, serif;
+    --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
+
+    /* Spacing */
+    --section-padding: clamp(4rem, 8vw, 8rem);
+    --container-max: 1280px;
+    --container-padding: clamp(1rem, 5vw, 3rem);
+
+    /* Transitions */
+    --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
+    --duration-fast: 150ms;
+    --duration-normal: 300ms;
+    --duration-slow: 600ms;
+
+    /* Z-index scale */
+    --z-nav: 100;
+    --z-modal: 200;
+    --z-toast: 300;
+    --z-cursor: 400;
+  }
+
+  /* ----------------------------------------------------------
+     Reset & Base
+     Kept inside @layer base so Tailwind utilities (p-*, m-*,
+     leading-*, etc.) can override it. Tailwind's preflight
+     already resets margin and padding to 0.
+     ---------------------------------------------------------- */
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.6;
+    min-height: 100vh;
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  /* Fix for Chrome autofill background */
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus,
+  input:-webkit-autofill:active {
+    transition: background-color 5000s ease-in-out 0s;
+  }
+}
+
+/* ============================================================
+   Components
+   Shared classes. In @layer components so a utility class on
+   the same element (e.g. "form-input px-2") still wins.
+   ============================================================ */
+
+@layer components {
+  /* Typography */
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  /* Layout */
+  .container-site {
+    max-width: var(--container-max);
+    margin-inline: auto;
+    padding-inline: var(--container-padding);
+  }
+
+  .section-padding {
+    padding-block: var(--section-padding);
+  }
+
+  /* Cinematic Grain / Noise */
+  .bg-noise {
+    position: relative;
+  }
+
+  .bg-noise::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.04'/%3E%3C/svg%3E");
+    z-index: 10;
+    mix-blend-mode: overlay;
+  }
+
+  /* Text gradient */
+  .text-gradient {
+    background: linear-gradient(135deg, var(--color-slate-900), var(--color-slate-600));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-gradient-accent {
+    background: linear-gradient(135deg, var(--color-slate-800), var(--color-slate-500));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Horizontal rule */
+  .rule-light {
+    border-color: var(--color-slate-200);
+  }
+
+  /* Animations */
+  .animate-fade-up {
+    animation: fade-up 0.6s var(--ease-out-expo) both;
+  }
+
+  .animate-fade-in {
+    animation: fade-in 0.4s ease both;
+  }
+
+  /* Skeleton loader */
+  .skeleton {
+    background: linear-gradient(90deg, var(--color-slate-100) 25%, var(--color-slate-200) 50%, var(--color-slate-100) 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+    border-radius: 6px;
+  }
+
+  /* Admin dashboard tokens */
+  .admin-layout {
+    --admin-sidebar-width: 260px;
+    --admin-bg: #F8F9FC;
+    --admin-sidebar-bg: var(--color-navy-900);
+    --admin-border: #E5E9F2;
+    --admin-text: var(--color-navy-900);
+    --admin-text-muted: #6E7891;
+  }
+
+  /* Forms */
+  .form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+  }
+
+  .form-label {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--color-slate-700);
+  }
+
+  .form-input {
+    width: 100%;
+    padding: 0.625rem 0.875rem;
+    border: 1px solid var(--color-slate-300);
+    border-radius: 8px;
+    background: var(--color-white);
+    color: var(--color-slate-900);
+    font-size: 0.9375rem;
+    transition: border-color var(--duration-fast) ease, box-shadow var(--duration-fast) ease;
+    outline: none;
+  }
+
+  .form-input:focus {
+    border-color: var(--color-slate-900);
+    box-shadow: 0 0 0 2px rgba(15, 23, 42, 0.1);
+  }
+
+  .form-input::placeholder {
+    color: var(--color-slate-400);
+  }
+
+  .form-input-error {
+    border-color: #dc2626;
+  }
+
+  .form-error {
+    font-size: 0.8125rem;
+    color: #dc2626;
+  }
+
+  .form-select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+    background-position: right 0.75rem center;
+    background-repeat: no-repeat;
+    background-size: 1.25em 1.25em;
+    padding-right: 2.5rem;
+    cursor: pointer;
+  }
+}
+
+/* ============================================================
+   Custom Scrollbar
+   ============================================================ */
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-slate-100);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-slate-300);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-slate-400);
+}
+
+/* ============================================================
+   Animation Keyframes
+   ============================================================ */
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slide-in-left {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(0); }
+}
+
+@keyframes slide-in-right {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+@keyframes shimmer {
+  from { background-position: -200% 0; }
+  to { background-position: 200% 0; }
+}
+
+@keyframes ken-burns {
+  0% { transform: scale(1) translate(0, 0); }
+  50% { transform: scale(1.05) translate(-1%, -1%); }
+  100% { transform: scale(1.1) translate(1%, 1%); }
+}
+
+@keyframes float-particle {
+  0% { transform: translateY(0) scale(1); opacity: 0; }
+  50% { transform: translateY(-20px) scale(1.5); opacity: 1; }
+  100% { transform: translateY(-40px) scale(1); opacity: 0; }
+}
+
+/* ============================================================
+   Reduced Motion
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

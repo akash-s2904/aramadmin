@@ -1,0 +1,32 @@
+# dependencies (large — never commit; GitHub rejects files over 100 MB)
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+
+# Next.js build output
+/.next/
+/out/
+/build
+next-env.d.ts
+*.tsbuildinfo
+
+# secrets — keep Supabase keys out of git (this repo is public)
+.env
+.env.*
+!.env.example
+
+# logs & debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.pem
+.vercel
+
+# local tool settings
+.claude/settings.local.json
